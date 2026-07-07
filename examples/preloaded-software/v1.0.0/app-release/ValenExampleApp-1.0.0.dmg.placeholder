@@ -1,0 +1,3 @@
+This placeholder stands in for a signed and notarized macOS DMG.
+
+The hotload framework can deliver the artifact and its evidence file. It does not replace codesign, notarization, stapling, spctl, or installer policy.

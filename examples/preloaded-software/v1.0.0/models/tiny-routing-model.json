@@ -1,0 +1,18 @@
+{
+  "model": "tiny-routing-model",
+  "version": "1.0.0",
+  "routes": [
+    {
+      "when": "frontend",
+      "handler": "browser"
+    },
+    {
+      "when": "plugin",
+      "handler": "plugin-host"
+    },
+    {
+      "when": "migration",
+      "handler": "manual-db-runner"
+    }
+  ]
+}

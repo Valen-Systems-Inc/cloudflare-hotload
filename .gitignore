@@ -1,0 +1,5 @@
+node_modules/
+.hotload/
+examples/node-consumer/.hotload/
+examples/preloaded-software/*/manifest.json
+.DS_Store

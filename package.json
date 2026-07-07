@@ -1,0 +1,43 @@
+{
+  "name": "@valen-systems/cloudflare-hotload",
+  "version": "0.1.0",
+  "description": "Tiny generic hot-loading framework for Cloudflare CDN, R2, and any software that can fetch over HTTP.",
+  "type": "module",
+  "bin": {
+    "cloudflare-hotload": "./bin/cloudflare-hotload.js",
+    "hotload": "./bin/cloudflare-hotload.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "docs",
+    "examples/node-consumer/apply-local-release.js",
+    "examples/preloaded-software",
+    "schema",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "example:manifest": "node bin/cloudflare-hotload.js manifest examples/preloaded-software/v1.0.0 --base-url file://$PWD/examples/preloaded-software/v1.0.0 --version v1.0.0 --name preloaded-everything --out examples/preloaded-software/v1.0.0/manifest.json",
+    "test": "node --test",
+    "check": "node --check src/*.js && node --check bin/cloudflare-hotload.js && npm test"
+  },
+  "keywords": [
+    "cloudflare",
+    "cdn",
+    "r2",
+    "hotload",
+    "updates",
+    "manifest",
+    "wasm",
+    "plugins",
+    "release"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}

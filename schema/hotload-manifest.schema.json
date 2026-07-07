@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Valen-Systems-Inc/cloudflare-hotload/main/schema/hotload-manifest.schema.json",
+  "title": "Cloudflare Hotload Manifest",
+  "type": "object",
+  "required": [
+    "manifestVersion",
+    "name",
+    "channel",
+    "version",
+    "createdAt",
+    "assets"
+  ],
+  "properties": {
+    "manifestVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "channel": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "baseUrl": {
+      "type": "string"
+    },
+    "rollout": {
+      "type": "object",
+      "properties": {
+        "strategy": {
+          "type": "string",
+          "enum": [
+            "all",
+            "manual",
+            "percentage",
+            "pinned"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset"
+      }
+    },
+    "notes": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "asset": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "path",
+        "url",
+        "sha256",
+        "bytes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "frontend",
+            "wasm",
+            "plugin",
+            "config",
+            "model",
+            "vm-image",
+            "runtime",
+            "migration",
+            "binary",
+            "app-release",
+            "other"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "contentType": {
+          "type": "string"
+        },
+        "cacheControl": {
+          "type": "string"
+        },
+        "apply": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "download",
+                "manual",
+                "replace",
+                "command"
+              ]
+            },
+            "target": {
+              "type": "string"
+            },
+            "warning": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        },
+        "platform": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

@@ -1,0 +1,7 @@
+This placeholder stands in for a VM image such as:
+
+- sandbox.qcow2
+- appliance.vmdk
+- runtime.img
+
+The framework can deliver and verify the image. Your VM manager still decides when to stop, replace, and boot it.

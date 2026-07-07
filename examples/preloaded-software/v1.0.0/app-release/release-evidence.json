@@ -1,0 +1,24 @@
+{
+  "artifact": "ValenExampleApp-1.0.0.dmg",
+  "packagedOn": "2026-07-07",
+  "platform": "macos",
+  "architecture": "universal",
+  "bundleIdentifier": "com.valensystems.example",
+  "signing": {
+    "signed": true,
+    "identity": "Developer ID Application: Example Team",
+    "teamId": "EXAMPLE1234",
+    "hardenedRuntime": true
+  },
+  "notarization": {
+    "submitted": true,
+    "accepted": true,
+    "stapled": true,
+    "logUrl": "https://example.com/notary-log-placeholder"
+  },
+  "localVerification": [
+    "codesign --verify --deep --strict ValenExample.app",
+    "spctl --assess --type open --context context:primary-signature ValenExampleApp-1.0.0.dmg",
+    "xcrun stapler validate ValenExample.app"
+  ]
+}

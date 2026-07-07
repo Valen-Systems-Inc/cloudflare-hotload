@@ -1,0 +1,6 @@
+This placeholder stands in for a real .wasm file.
+
+A production release would put hello.wasm here and the manifest would mark it as:
+
+kind: wasm
+contentType: application/wasm

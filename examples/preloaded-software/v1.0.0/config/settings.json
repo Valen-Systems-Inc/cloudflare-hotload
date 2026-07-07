@@ -1,0 +1,8 @@
+{
+  "featureFlags": {
+    "hotloadEverything": true,
+    "manualMigrations": true
+  },
+  "pollSeconds": 30,
+  "releaseChannel": "stable"
+}

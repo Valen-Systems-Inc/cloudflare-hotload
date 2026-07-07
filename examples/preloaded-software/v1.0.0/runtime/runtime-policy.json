@@ -1,0 +1,10 @@
+{
+  "runtime": "example-host",
+  "reload": {
+    "frontend": "refresh",
+    "plugin": "unload-load",
+    "config": "reload-in-memory",
+    "migration": "manual",
+    "app-release": "manual-install"
+  }
+}
